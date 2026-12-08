@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Store | متجر ديسكورد الرسمي</title>
+
+    <!-- أيقونة المتصفح -->
+    <link rel="icon" type="image/png" href="image_5361a3.png">
+
+    <!-- خطوط عربية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#050507',
+                            900: '#09090b',
+                            850: '#121216',
+                            800: '#18181f',
+                        },
+                        gold: {
+                            300: '#ffe680',
+                            400: '#ffd859',
+                            500: '#f5b800',
+                            600: '#d49b00',
+                        },
+                        blurple: {
+                            500: '#5865F2',
+                            600: '#4752C4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .text-gold {
+            background: linear-gradient(135deg, #ffe680 0%, #ffd859 45%, #f5b800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd859 0%, #f5b800 100%);
+            color: #09090b;
+            font-weight: 800;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 24px rgba(245, 184, 0, 0.25);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 216, 89, 0.42);
+            filter: brightness(1.05);
+        }
+
+        .btn-discord {
+            background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+            color: #ffffff;
+            font-weight: 800;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 24px rgba(88, 101, 242, 0.3);
+        }
+        .btn-discord:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.48);
+        }
+
+        .panel-card {
+            background: rgba(18, 18, 22, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 184, 0, 0.16);
+            transition: all 0.25s ease;
+        }
+        .panel-card:hover {
+            border-color: rgba(255, 216, 89, 0.48);
+        }
+
+        .logo-frame {
+            box-shadow: 0 0 28px rgba(245, 184, 0, 0.38);
+            border: 1.5px solid rgba(255, 216, 89, 0.55);
+        }
+
+        /* شبكة البطاقة العلوية بتوزيع مريح ومنع انضغاط النصوص أو تداخل الأزرار */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+            align-items: center;
+        }
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.85fr);
+                gap: 28px;
+            }
+        }
+        .hero-main-col,
+        .hero-side-col {
+            min-width: 0;
+        }
+        .hero-title {
+            line-height: 1.38;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+    </style>
+</head>
+<body class="selection:bg-gold-500 selection:text-obsidian-900 min-h-screen flex flex-col">
+
+    <!-- إعدادات النظام الموحدة -->
+    <script>
+        const STORE_SYSTEM = {
+            storeName: "Aura Store",
+            storeSub: "AURA DISCORD STORE",
+            logoUrl: "image_5361a3.png",
+            discordInvite: "https://discord.gg/P4EJ5mhyT",
+            storageKey: "discord_store_live_products_v1",
+            channelName: "discord_store_sync"
+        };
+    </script>
+
+    <!-- إضاءة خلفية خفيفة -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-gold-500/10 rounded-full blur-[130px]"></div>
+        <div class="absolute bottom-0 -left-32 w-96 h-96 bg-blurple-500/10 rounded-full blur-[140px]"></div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-40 bg-obsidian-900/90 backdrop-blur-xl border-b border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- الشعار والاسم -->
+            <a href="#top" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-12 h-12 rounded-2xl overflow-hidden logo-frame bg-obsidian-850 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <img src="image_5361a3.png" alt="شعار Aura Store" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-full h-full items-center justify-center bg-gold-500 text-obsidian-900 text-xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="block text-lg sm:text-xl font-black text-gold">Aura Store</span>
+                    <span class="block text-[10px] font-bold tracking-[0.18em] text-zinc-400">AURA DISCORD STORE</span>
+                </div>
+            </a>
+
+            <!-- بحث سريع -->
+            <div class="relative hidden md:block w-64">
+                <input id="store-search" type="text" placeholder="ابحث في المنتجات المنشورة..." class="w-full bg-obsidian-850 border border-gold-500/20 focus:border-gold-400 rounded-xl py-2 pr-9 pl-3 text-sm text-white placeholder-zinc-500 focus:outline-none">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-gold-400 text-xs"></i>
+            </div>
+
+            <!-- أزرار الانتقال والسلة والسيرفر -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="https://discord.gg/P4EJ5mhyT" target="_blank" rel="noopener noreferrer" class="btn-discord px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shrink-0">
+                    <i class="fa-brands fa-discord text-base"></i>
+                    <span class="hidden sm:inline">السيرفر</span>
+                </a>
+
+                <button onclick="toggleCart(true)" class="relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-obsidian-850 border border-gold-500/25 hover:border-gold-400 text-white flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-bag-shopping text-gold-400"></i>
+                    <span id="cart-count" class="w-5 h-5 rounded-full bg-gold-500 text-obsidian-900 text-xs font-black flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="top" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+        <!-- شريط الحالة الفارغة / المباشرة -->
+        <section class="panel-card rounded-3xl p-6 sm:p-8 hero-grid">
+            <div class="hero-main-col flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-5">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden logo-frame bg-obsidian-900 shrink-0 flex items-center justify-center">
+                    <img src="image_5361a3.png" alt="شعار المتجر" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-full h-full items-center justify-center bg-gold-500 text-obsidian-900 text-2xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                </div>
+                <div class="hero-main-col space-y-2.5 w-full">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <span id="live-status-badge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-gold-300 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                            <span>لا يوجد شيء حاليا</span>
+                        </span>
+                        <span id="products-counter" class="px-3 py-1 rounded-full bg-obsidian-800 border border-white/10 text-zinc-300 text-xs font-bold whitespace-nowrap">
+                            0 منتجات منشورة
+                        </span>
+                    </div>
+                    <h1 class="hero-title text-2xl sm:text-3xl font-black text-white">
+                        Aura Store — استقبال مباشر من صفحة النشر
+                    </h1>
+                    <p class="hero-title text-zinc-400 text-xs sm:text-sm font-tajawal max-w-2xl">
+                        خدمات وحسابات ديسكورد مع استلام فوري عبر تذكرة داخل السيرفر الرسمي، وتظهر المنتجات المنشورة هنا مباشرة فور إضافتها.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hero-side-col bg-obsidian-950/75 border border-gold-500/15 rounded-2xl p-4 sm:p-5 flex flex-col items-center sm:items-stretch justify-between gap-4">
+                <div class="text-center sm:text-right space-y-1">
+                    <span class="text-[11px] font-bold text-gold-300 block">التسليم والاستلام الرسمي</span>
+                    <p class="text-xs text-zinc-400 font-tajawal leading-relaxed">
+                        افتح تذكرة داخل سيرفر الديسكورد بعد تجهيز فاتورتك لإتمام الطلب بأمان.
+                    </p>
+                </div>
+                <a href="https://discord.gg/P4EJ5mhyT" target="_blank" rel="noopener noreferrer" class="btn-discord w-full px-5 py-3.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap shrink-0">
+                    <i class="fa-brands fa-discord text-lg"></i>
+                    <span>دخول سيرفر الديسكورد</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- فلاتر التصنيفات والبحث للموبايل -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="md:hidden relative w-full">
+                <input id="mobile-store-search" type="text" placeholder="ابحث في المنتجات المنشورة..." class="w-full bg-obsidian-850 border border-gold-500/20 focus:border-gold-400 rounded-xl py-2.5 pr-9 pl-3 text-sm text-white placeholder-zinc-500 focus:outline-none">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-gold-400 text-xs"></i>
+            </div>
+
+            <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+                <button data-cat="all" onclick="setCategory('all')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-obsidian-900">الكل</button>
+                <button data-cat="nitro" onclick="setCategory('nitro')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-850 text-zinc-300 border border-gold-500/20 hover:border-gold-400">نيترو وبوستات</button>
+                <button data-cat="accounts" onclick="setCategory('accounts')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-850 text-zinc-300 border border-gold-500/20 hover:border-gold-400">حسابات ديسكورد</button>
+                <button data-cat="bots" onclick="setCategory('bots')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-850 text-zinc-300 border border-gold-500/20 hover:border-gold-400">بوتات وبرمجة</button>
+                <button data-cat="designs" onclick="setCategory('designs')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-850 text-zinc-300 border border-gold-500/20 hover:border-gold-400">تصاميم ورتب</button>
+            </div>
+        </section>
+
+        <!-- شبكة المنتجات -->
+        <section>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+            <!-- حالة المتجر الفارغ الافتراضية -->
+            <div id="empty-store-state" class="panel-card rounded-3xl p-10 sm:p-14 text-center space-y-5 border-dashed border-2 border-gold-500/30">
+                <div class="w-24 h-24 mx-auto rounded-3xl overflow-hidden logo-frame bg-obsidian-900 flex items-center justify-center">
+                    <img src="image_5361a3.png" alt="شعار المتجر" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-full h-full items-center justify-center bg-gold-500 text-obsidian-900 text-4xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                </div>
+                <div class="space-y-2 max-w-xl mx-auto">
+                    <h2 class="text-2xl sm:text-3xl font-black text-gold">لا يوجد شيء حاليا</h2>
+                    <p class="text-zinc-400 text-sm sm:text-base font-tajawal leading-relaxed">
+                        لا يوجد شيء حاليا
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="https://discord.gg/P4EJ5mhyT" target="_blank" rel="noopener noreferrer" class="btn-discord px-6 py-3.5 rounded-2xl text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        <span>سيرفر ديسكورد الرسمي</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- حالة عدم وجود نتائج بحث/فلتر -->
+            <div id="no-match-state" class="hidden panel-card rounded-3xl p-10 text-center space-y-3">
+                <i class="fa-solid fa-magnifying-glass text-4xl text-gold-400/60"></i>
+                <h3 class="text-xl font-bold text-white">لا توجد منتجات مطابقة للبحث أو التصنيف</h3>
+                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-obsidian-900 font-bold text-xs">إعادة ضبط الفلاتر</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 border-t border-gold-500/15 bg-obsidian-950/90 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div class="flex items-center gap-2.5">
+                <img src="image_5361a3.png" alt="شعار Aura Store" class="w-7 h-7 rounded-lg object-cover border border-gold-500/40" onerror="this.style.display='none'">
+                <span>Aura Store — نظام ربط مباشر مع صفحة النشر وسيرفر الديسكورد</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://discord.gg/P4EJ5mhyT" target="_blank" rel="noopener noreferrer" class="text-blurple-500 hover:underline font-bold">discord.gg/P4EJ5mhyT</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- سلة التسوق الجانبية -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+    <aside id="cart-panel" class="fixed top-0 left-0 h-full w-full max-w-md bg-obsidian-900 border-r border-gold-500/30 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-gold-400 text-lg"></i>
+                <h3 class="text-base font-black text-white">سلة الطلبات</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-obsidian-850 text-zinc-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div class="p-5 border-t border-white/10 bg-obsidian-950 space-y-3">
+            <div class="flex items-center justify-between text-base font-black">
+                <span class="text-zinc-300">الإجمالي:</span>
+                <span id="cart-total-display" class="text-gold-400">0</span>
+            </div>
+            <button id="open-checkout-btn" onclick="openCheckout()" disabled class="w-full btn-gold py-3 rounded-xl text-sm disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2">
+                <i class="fa-brands fa-discord text-lg"></i>
+                <span>إنشاء فاتورة التذكرة والدخول للسيرفر</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- نافذة إضافة سريعة في المتجر -->
+    <div id="quick-add-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="panel-card rounded-3xl max-w-md w-full p-6 relative space-y-4">
+            <button onclick="closeQuickAddModal()" class="absolute top-4 left-4 w-8 h-8 rounded-xl bg-obsidian-850 text-zinc-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gold">إضافة سريعة للمتجر</h3>
+            <form onsubmit="submitQuickAdd(event)" class="space-y-3">
+                <input id="qa-title" type="text" required placeholder="اسم المنتج (مثال: نيترو قيمنق)" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                <div class="grid grid-cols-2 gap-3">
+                    <input id="qa-price" type="text" required placeholder="السعر (مثال: $4.99)" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                    <select id="qa-cat" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                        <option value="nitro">نيترو وبوستات</option>
+                        <option value="accounts">حسابات ديسكورد</option>
+                        <option value="bots">بوتات وبرمجة</option>
+                        <option value="designs">تصاميم ورتب</option>
+                    </select>
+                </div>
+                <input id="qa-badge" type="text" placeholder="شارة (اختياري: فوري، حصري)" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                <textarea id="qa-desc" rows="2" placeholder="وصف مختصر للمنتج..." class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+                <button type="submit" class="w-full btn-gold py-3 rounded-xl text-sm">إضافة الآن</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة فاتورة التذكرة في ديسكورد -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="panel-card rounded-3xl max-w-md w-full p-6 relative space-y-4">
+            <button onclick="closeCheckout()" class="absolute top-4 left-4 w-8 h-8 rounded-xl bg-obsidian-850 text-zinc-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-white flex items-center gap-2">
+                <i class="fa-brands fa-discord text-blurple-500 text-xl"></i>
+                <span>فاتورة استلام تذكرة ديسكورد</span>
+            </h3>
+            <div>
+                <label class="block text-xs font-bold text-zinc-300 mb-1">يوزر الديسكورد الخاص بك</label>
+                <input id="buyer-discord-user" type="text" placeholder="مثال: gold_user" dir="ltr" class="w-full bg-obsidian-850 border border-gold-500/25 rounded-xl px-3.5 py-2.5 text-sm text-white text-left focus:outline-none focus:border-gold-400">
+            </div>
+            <button onclick="buildTicketInvoice()" class="w-full btn-gold py-2.5 rounded-xl text-sm">توليد الفاتورة</button>
+            <textarea id="ticket-invoice-box" readonly rows="5" class="w-full bg-obsidian-950 border border-gold-500/25 rounded-xl p-3 text-xs text-zinc-200 font-tajawal focus:outline-none resize-none"></textarea>
+            <button onclick="copyInvoiceAndOpenDiscord()" class="w-full btn-discord py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                <i class="fa-regular fa-copy"></i>
+                <span>نسخ الفاتورة وفتح سيرفر الديسكورد</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة بديلة مدمجة لفتح صفحة النشر عند فتح الملف مباشرة بدون خادم محلي -->
+    <div id="publisher-bridge-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="panel-card rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 relative space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <img src="image_5361a3.png" alt="شعار Aura Store" class="w-8 h-8 rounded-lg object-cover border border-gold-500/40" onerror="this.style.display='none'">
+                    <h3 class="text-lg font-black text-gold">استوديو النشر المدمج (Publisher View)</h3>
+                </div>
+                <button onclick="closeBridgeModal()" class="w-9 h-9 rounded-xl bg-obsidian-850 text-zinc-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-400">
+                تم فتح استوديو النشر مباشرة لأن المتصفح يفتح الملف محلياً (<code>file://</code>). يمكنك أيضاً فتح <code>admin.html</code> في تبويب مستقل عند تشغيله على خادم.
+            </p>
+            <div id="embedded-publisher-mount"></div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 panel-card border-gold-400/50 px-4 py-3 rounded-2xl flex items-center gap-2.5 shadow-2xl">
+        <i class="fa-solid fa-circle-check text-gold-400"></i>
+        <span id="toast-text" class="text-xs sm:text-sm font-bold text-white">تم التحديث</span>
+    </div>
+
+    <script>
+        // حالة المتجر (تبدأ فارغة تماماً بدون أي منتجات افتراضية)
+        let storeProducts = loadProducts();
+        let storeCart = [];
+        let activeCategory = 'all';
+        let searchTerm = '';
+
+        // قناة البث الفوري بين الصفحتين
+        let syncChannel = null;
+        try {
+            if ('BroadcastChannel' in window) {
+                syncChannel = new BroadcastChannel(STORE_SYSTEM.channelName);
+                syncChannel.onmessage = (event) => {
+                    if (event && event.data && event.data.type === 'PRODUCTS_UPDATED') {
+                        storeProducts = loadProducts();
+                        renderStorefront();
+                        renderEmbeddedPublisherList();
+                        showToast('تم استلام تحديث مباشر من صفحة النشر!');
+                    }
+                };
+            }
+        } catch (err) {
+            console.warn('BroadcastChannel غير متاح، سيتم الاعتماد على التخزين المحلي.', err);
+        }
+
+        // الاستماع لتغييرات localStorage عبر التبويبات
+        window.addEventListener('storage', (event) => {
+            if (event.key === STORE_SYSTEM.storageKey) {
+                storeProducts = loadProducts();
+                renderStorefront();
+                renderEmbeddedPublisherList();
+                showToast('تمت مزامنة المنتجات الجديدة مع المتجر!');
+            }
+        });
+
+        function loadProducts() {
+            try {
+                const raw = localStorage.getItem(STORE_SYSTEM.storageKey);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                console.error('خطأ في قراءة المنتجات:', err);
+                return [];
+            }
+        }
+
+        function saveProducts(list) {
+            storeProducts = list;
+            try {
+                localStorage.setItem(STORE_SYSTEM.storageKey, JSON.stringify(list));
+            } catch (err) {
+                console.error('خطأ في حفظ المنتجات:', err);
+            }
+            try {
+                if (syncChannel) {
+                    syncChannel.postMessage({ type: 'PRODUCTS_UPDATED', count: list.length });
+                }
+            } catch (err) {}
+            renderStorefront();
+            renderEmbeddedPublisherList();
+        }
+
+        // تنسيق السعر سواء كان نصاً مثل "$4.99" أو رقماً
+        function formatPriceValue(price) {
+            const str = String(price ?? '').trim();
+            if (!str) return 'مجاني';
+            if (/[$€£¥]|د\.ع|ر\.س|درهم|ج\.م/.test(str)) return str;
+            const numeric = Number(str.replace(/,/g, ''));
+            if (!Number.isNaN(numeric)) return '$' + numeric.toFixed(2);
+            return str;
+        }
+
+        function parseNumericPrice(price) {
+            const match = String(price ?? '').replace(/,/g, '').match(/[\d.]+/);
+            return match ? parseFloat(match[0]) : 0;
+        }
+
+        function categoryLabel(cat) {
+            const labels = {
+                nitro: 'نيترو وبوستات',
+                accounts: 'حسابات ديسكورد',
+                bots: 'بوتات وبرمجة',
+                designs: 'تصاميم ورتب'
+            };
+            return labels[cat] || 'خدمة ديسكورد';
+        }
+
+        function renderStorefront() {
+            const grid = document.getElementById('products-grid');
+            const emptyBanner = document.getElementById('empty-store-state');
+            const noMatchBanner = document.getElementById('no-match-state');
+            const counter = document.getElementById('products-counter');
+            const statusBadge = document.getElementById('live-status-badge');
+
+            counter.textContent = `${storeProducts.length} ${storeProducts.length === 1 ? 'منتج منشور' : 'منتجات منشورة'}`;
+
+            if (storeProducts.length === 0) {
+                statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span><span>لا يوجد شيء حاليا</span>`;
+                grid.innerHTML = '';
+                emptyBanner.classList.remove('hidden');
+                noMatchBanner.classList.add('hidden');
+                return;
+            }
+
+            emptyBanner.classList.add('hidden');
+            statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span>متصل ومباشر (${storeProducts.length} متاح)</span>`;
+
+            const filtered = storeProducts.filter(item => {
+                const catOk = activeCategory === 'all' || item.category === activeCategory;
+                const q = searchTerm.trim().toLowerCase();
+                const searchOk = !q
+                    || (item.title || '').toLowerCase().includes(q)
+                    || (item.description || '').toLowerCase().includes(q)
+                    || (item.badge || '').toLowerCase().includes(q);
+                return catOk && searchOk;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noMatchBanner.classList.remove('hidden');
+                return;
+            }
+
+            noMatchBanner.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const visual = renderProductVisual(item);
+                return `
+                    <article class="panel-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-44 bg-gradient-to-br from-obsidian-800 via-obsidian-850 to-obsidian-950 flex items-center justify-center border-b border-white/5 overflow-hidden">
+                                ${visual}
+                                ${item.badge ? `
+                                    <span class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-obsidian-950/90 border border-gold-400/45 text-gold-300 text-xs font-bold">
+                                        ${escapeHtml(item.badge)}
+                                    </span>
+                                ` : ''}
+                                <button onclick="deleteProduct(${item.id})" title="حذف المنتج" class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-obsidian-950/85 hover:bg-red-500/25 text-zinc-400 hover:text-red-300 border border-white/10 flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-[11px] font-bold text-gold-400">${categoryLabel(item.category)}</span>
+                                <h3 class="text-base font-black text-white group-hover:text-gold-300 transition-colors">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs text-zinc-400 font-tajawal leading-relaxed line-clamp-2">${escapeHtml(item.description || 'تسليم فوري عبر تذكرة داخل سيرفر الديسكورد.')}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-3 border-t border-white/5 flex items-center justify-between gap-2">
+                            <span class="text-lg font-black text-gold-400">${escapeHtml(formatPriceValue(item.price))}</span>
+                            <button onclick="addToCart(${item.id})" class="btn-gold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderProductVisual(item) {
+            if (item.image && /^https?:\/\//i.test(item.image.trim())) {
+                return `<img src="${escapeHtml(item.image.trim())}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="hidden w-20 h-20 rounded-2xl bg-gold-500/15 border border-gold-400/35 items-center justify-center text-4xl">⚡</div>`;
+            }
+            const glyph = item.image && item.image.trim().length <= 6 ? item.image.trim() : '⚡';
+            return `<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-500/20 to-blurple-500/20 border border-gold-400/35 flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">${escapeHtml(glyph)}</div>`;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-obsidian-900';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-850 text-zinc-300 border border-gold-500/20 hover:border-gold-400';
+                }
+            });
+            renderStorefront();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            searchTerm = '';
+            document.getElementById('store-search').value = '';
+            document.getElementById('mobile-store-search').value = '';
+            setCategory('all');
+        }
+
+        document.getElementById('store-search').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderStorefront();
+        });
+        document.getElementById('mobile-store-search').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderStorefront();
+        });
+
+        function deleteProduct(id) {
+            const next = storeProducts.filter(p => p.id !== id);
+            saveProducts(next);
+            showToast('تم حذف المنتج من المتجر');
+        }
+
+        function clearAllStoreItems() {
+            if (storeProducts.length === 0) {
+                showToast('المتجر فارغ بالفعل');
+                return;
+            }
+            saveProducts([]);
+            showToast('تم إفراغ المتجر بالكامل');
+        }
+
+        // إضافة سريعة داخل المتجر
+        function openQuickAddModal() {
+            const modal = document.getElementById('quick-add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeQuickAddModal() {
+            const modal = document.getElementById('quick-add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function submitQuickAdd(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('qa-title').value.trim(),
+                price: document.getElementById('qa-price').value.trim(),
+                category: document.getElementById('qa-cat').value,
+                badge: document.getElementById('qa-badge').value.trim(),
+                description: document.getElementById('qa-desc').value.trim(),
+                image: '🚀',
+                createdAt: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+            };
+            saveProducts([newItem, ...storeProducts]);
+            closeQuickAddModal();
+            e.target.reset();
+            showToast(`تمت إضافة "${newItem.title}" للمتجر`);
+        }
+
+        // سلة التسوق والفاتورة
+        function addToCart(id) {
+            const prod = storeProducts.find(p => p.id === id);
+            if (!prod) return;
+            const found = storeCart.find(c => c.id === id);
+            if (found) found.qty += 1;
+            else storeCart.push({ ...prod, qty: 1 });
+            updateCart();
+            showToast(`تمت إضافة "${prod.title}" للسلة`);
+        }
+
+        function changeCartQty(id, delta) {
+            const found = storeCart.find(c => c.id === id);
+            if (!found) return;
+            found.qty += delta;
+            if (found.qty <= 0) storeCart = storeCart.filter(c => c.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            const count = storeCart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-count').textContent = count;
+
+            const container = document.getElementById('cart-items');
+            const checkoutBtn = document.getElementById('open-checkout-btn');
+
+            if (storeCart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-zinc-500 text-sm">السلة فارغة حالياً</div>`;
+                checkoutBtn.disabled = true;
+                document.getElementById('cart-total-display').textContent = '$0.00';
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let sum = 0;
+            container.innerHTML = storeCart.map(item => {
+                const unit = parseNumericPrice(item.price);
+                sum += unit * item.qty;
+                return `
+                    <div class="bg-obsidian-850 border border-gold-500/15 rounded-2xl p-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-white truncate">${escapeHtml(item.title)}</div>
+                            <div class="text-xs text-gold-400 font-bold">${escapeHtml(formatPriceValue(item.price))}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="changeCartQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-obsidian-900 text-xs font-bold">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeCartQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-obsidian-900 text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total-display').textContent = '$' + sum.toFixed(2);
+        }
+
+        function toggleCart(open) {
+            const panel = document.getElementById('cart-panel');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                panel.classList.remove('-translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                panel.classList.add('-translate-x-full');
+            }
+        }
+
+        function openCheckout() {
+            toggleCart(false);
+            buildTicketInvoice();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function buildTicketInvoice() {
+            const discordUser = (document.getElementById('buyer-discord-user').value || 'غير محدد').trim();
+            const orderCode = '#GS-' + Math.floor(1000 + Math.random() * 9000);
+            const lines = storeCart.map(i => `• ${i.title} (x${i.qty}) — ${formatPriceValue(i.price)}`).join('\n');
+            const total = storeCart.reduce((acc, i) => acc + parseNumericPrice(i.price) * i.qty, 0);
+
+            document.getElementById('ticket-invoice-box').value =
+`👑 طلب من ${STORE_SYSTEM.storeName}
+🔖 رقم الطلب: ${orderCode}
+👤 يوزر ديسكورد: ${discordUser}
+🛒 المنتجات:
+${lines}
+💰 المجموع التقديري: $${total.toFixed(2)}
+🔗 السيرفر: ${STORE_SYSTEM.discordInvite}`;
+        }
+
+        function copyInvoiceAndOpenDiscord() {
+            const box = document.getElementById('ticket-invoice-box');
+            box.select();
+            document.execCommand('copy');
+            showToast('تم نسخ الفاتورة! سيتم فتح سيرفر الديسكورد...');
+            setTimeout(() => {
+                window.open(STORE_SYSTEM.discordInvite, '_blank', 'noopener,noreferrer');
+            }, 350);
+        }
+
+        // دعم الانتقال السلس بين الصفحتين سواء عبر خادم أو عبر file://
+        function handlePageLink(event, targetPage) {
+            if (window.location.protocol === 'file:') {
+                event.preventDefault();
+                openEmbeddedPublisher();
+                return false;
+            }
+            return true;
+        }
+
+        function openEmbeddedPublisher() {
+            const mount = document.getElementById('embedded-publisher-mount');
+            if (!mount.dataset.initialized) {
+                mount.dataset.initialized = '1';
+                mount.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <form id="bridge-form" class="bg-obsidian-950/80 border border-gold-500/20 rounded-2xl p-4 space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-300 mb-1">اسم المنتج *</label>
+                                <input id="br-title" type="text" required placeholder="مثال: نيترو قيمنق" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-1">السعر *</label>
+                                    <input id="br-price" type="text" required placeholder="مثال: $4.99" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-1">التصنيف</label>
+                                    <select id="br-cat" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
+                                        <option value="nitro">نيترو وبوستات</option>
+                                        <option value="accounts">حسابات ديسكورد</option>
+                                        <option value="bots">بوتات وبرمجة</option>
+                                        <option value="designs">تصاميم ورتب</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-1">الشارة (Badge)</label>
+                                    <input id="br-badge" type="text" placeholder="مثال: تسليم فوري" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-1">إيموجي أو رابط صورة</label>
+                                    <input id="br-image" type="text" placeholder="مثال: 🚀" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-300 mb-1">وصف مختصر</label>
+                                <textarea id="br-desc" rows="2" placeholder="تفاصيل التفعيل والضمان..." class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-gold py-3 rounded-xl text-sm">نشر للمتجر الآن</button>
+                        </form>
+                        <div class="bg-obsidian-950/80 border border-white/10 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-gold-300">المنتجات المنشورة حالياً</span>
+                                <button type="button" onclick="saveProducts([])" class="text-xs text-red-400 hover:underline">حذف الكل</button>
+                            </div>
+                            <div id="bridge-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('bridge-form').addEventListener('submit', (ev) => {
+                    ev.preventDefault();
+                    const item = {
+                        id: Date.now(),
+                        title: document.getElementById('br-title').value.trim(),
+                        price: document.getElementById('br-price').value.trim(),
+                        category: document.getElementById('br-cat').value,
+                        badge: document.getElementById('br-badge').value.trim(),
+                        image: document.getElementById('br-image').value.trim() || '🚀',
+                        description: document.getElementById('br-desc').value.trim(),
+                        createdAt: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+                    };
+                    saveProducts([item, ...storeProducts]);
+                    ev.target.reset();
+                    showToast(`تم نشر "${item.title}" في المتجر فوراً!`);
+                });
+            }
+            renderEmbeddedPublisherList();
+            const m = document.getElementById('publisher-bridge-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeBridgeModal() {
+            const m = document.getElementById('publisher-bridge-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderEmbeddedPublisherList() {
+            const box = document.getElementById('bridge-list');
+            if (!box) return;
+            if (storeProducts.length === 0) {
+                box.innerHTML = `<div class="text-xs text-zinc-500 py-8 text-center">لا توجد منتجات منشورة بعد.</div>`;
+                return;
+            }
+            box.innerHTML = storeProducts.map(p => `
+                <div class="flex items-center justify-between gap-2 bg-obsidian-850 px-3 py-2 rounded-xl border border-white/5 text-xs">
+                    <div class="truncate">
+                        <span class="font-bold text-white">${escapeHtml(p.title)}</span>
+                        <span class="text-gold-400 font-bold mr-2">${escapeHtml(formatPriceValue(p.price))}</span>
+                    </div>
+                    <button type="button" onclick="deleteProduct(${p.id})" class="text-red-400 hover:text-red-300 shrink-0"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        renderStorefront();
+        updateCart();
+    </script>
+</body>
+</html>
