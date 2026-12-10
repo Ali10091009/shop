@@ -104,7 +104,6 @@
             border: 1.5px solid rgba(255, 216, 89, 0.55);
         }
 
-        /* شبكة البطاقة العلوية بتوزيع مريح ومنع انضغاط النصوص أو تداخل الأزرار */
         .hero-grid {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
@@ -130,13 +129,14 @@
 </head>
 <body class="selection:bg-gold-500 selection:text-obsidian-900 min-h-screen flex flex-col">
 
-    <!-- إعدادات النظام الموحدة -->
+    <!-- إعدادات النظام الموحدة + رابط قاعدة بيانات Firebase -->
     <script>
         const STORE_SYSTEM = {
             storeName: "Aura Store",
             storeSub: "AURA DISCORD STORE",
             logoUrl: "image_5361a3.png",
             discordInvite: "https://discord.gg/P4EJ5mhyT",
+            firebaseDbUrl: "https://shop-8013a-default-rtdb.firebaseio.com",
             storageKey: "discord_store_live_products_v1",
             channelName: "discord_store_sync"
         };
@@ -212,7 +212,7 @@
                         Aura Store — استقبال مباشر من صفحة النشر
                     </h1>
                     <p class="hero-title text-zinc-400 text-xs sm:text-sm font-tajawal max-w-2xl">
-                        خدمات وحسابات ديسكورد مع استلام فوري عبر تذكرة داخل السيرفر الرسمي، وتظهر المنتجات المنشورة هنا مباشرة فور إضافتها.
+                        خدمات وحسابات ديسكورد مع استلام فوري عبر تذكرة داخل السيرفر الرسمي، وتظهر المنتجات المنشورة هنا مباشرة لكل الزوار.
                     </p>
                 </div>
             </div>
@@ -287,7 +287,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
             <div class="flex items-center gap-2.5">
                 <img src="image_5361a3.png" alt="شعار Aura Store" class="w-7 h-7 rounded-lg object-cover border border-gold-500/40" onerror="this.style.display='none'">
-                <span>Aura Store — نظام ربط مباشر مع صفحة النشر وسيرفر الديسكورد</span>
+                <span>Aura Store — نظام ربط مباشر مع قاعدة البيانات وسيرفر الديسكورد</span>
             </div>
             <div class="flex items-center gap-4">
                 <a href="https://discord.gg/P4EJ5mhyT" target="_blank" rel="noopener noreferrer" class="text-blurple-500 hover:underline font-bold">discord.gg/P4EJ5mhyT</a>
@@ -322,31 +322,6 @@
         </div>
     </aside>
 
-    <!-- نافذة إضافة سريعة في المتجر -->
-    <div id="quick-add-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="panel-card rounded-3xl max-w-md w-full p-6 relative space-y-4">
-            <button onclick="closeQuickAddModal()" class="absolute top-4 left-4 w-8 h-8 rounded-xl bg-obsidian-850 text-zinc-400 hover:text-white flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="text-lg font-black text-gold">إضافة سريعة للمتجر</h3>
-            <form onsubmit="submitQuickAdd(event)" class="space-y-3">
-                <input id="qa-title" type="text" required placeholder="اسم المنتج (مثال: نيترو قيمنق)" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
-                <div class="grid grid-cols-2 gap-3">
-                    <input id="qa-price" type="text" required placeholder="السعر (مثال: $4.99)" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
-                    <select id="qa-cat" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
-                        <option value="nitro">نيترو وبوستات</option>
-                        <option value="accounts">حسابات ديسكورد</option>
-                        <option value="bots">بوتات وبرمجة</option>
-                        <option value="designs">تصاميم ورتب</option>
-                    </select>
-                </div>
-                <input id="qa-badge" type="text" placeholder="شارة (اختياري: فوري، حصري)" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
-                <textarea id="qa-desc" rows="2" placeholder="وصف مختصر للمنتج..." class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
-                <button type="submit" class="w-full btn-gold py-3 rounded-xl text-sm">إضافة الآن</button>
-            </form>
-        </div>
-    </div>
-
     <!-- نافذة فاتورة التذكرة في ديسكورد -->
     <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="panel-card rounded-3xl max-w-md w-full p-6 relative space-y-4">
@@ -370,25 +345,6 @@
         </div>
     </div>
 
-    <!-- نافذة بديلة مدمجة لفتح صفحة النشر عند فتح الملف مباشرة بدون خادم محلي -->
-    <div id="publisher-bridge-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="panel-card rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 relative space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <img src="image_5361a3.png" alt="شعار Aura Store" class="w-8 h-8 rounded-lg object-cover border border-gold-500/40" onerror="this.style.display='none'">
-                    <h3 class="text-lg font-black text-gold">استوديو النشر المدمج (Publisher View)</h3>
-                </div>
-                <button onclick="closeBridgeModal()" class="w-9 h-9 rounded-xl bg-obsidian-850 text-zinc-300 hover:text-white flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p class="text-xs text-zinc-400">
-                تم فتح استوديو النشر مباشرة لأن المتصفح يفتح الملف محلياً (<code>file://</code>). يمكنك أيضاً فتح <code>admin.html</code> في تبويب مستقل عند تشغيله على خادم.
-            </p>
-            <div id="embedded-publisher-mount"></div>
-        </div>
-    </div>
-
     <!-- إشعار منبثق -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 panel-card border-gold-400/50 px-4 py-3 rounded-2xl flex items-center gap-2.5 shadow-2xl">
         <i class="fa-solid fa-circle-check text-gold-400"></i>
@@ -396,69 +352,104 @@
     </div>
 
     <script>
-        // حالة المتجر (تبدأ فارغة تماماً بدون أي منتجات افتراضية)
-        let storeProducts = loadProducts();
+        const DB_PRODUCTS_ENDPOINT = `${STORE_SYSTEM.firebaseDbUrl}/products.json`;
+
+        let storeProducts = loadLocalProducts();
         let storeCart = [];
         let activeCategory = 'all';
         let searchTerm = '';
+        let lastCloudSignature = '';
 
-        // قناة البث الفوري بين الصفحتين
+        // قناة البث الفوري بين التبويبات المفتوحة على نفس الجهاز
         let syncChannel = null;
         try {
             if ('BroadcastChannel' in window) {
                 syncChannel = new BroadcastChannel(STORE_SYSTEM.channelName);
                 syncChannel.onmessage = (event) => {
                     if (event && event.data && event.data.type === 'PRODUCTS_UPDATED') {
-                        storeProducts = loadProducts();
-                        renderStorefront();
-                        renderEmbeddedPublisherList();
-                        showToast('تم استلام تحديث مباشر من صفحة النشر!');
+                        fetchCloudProducts(true);
                     }
                 };
             }
         } catch (err) {
-            console.warn('BroadcastChannel غير متاح، سيتم الاعتماد على التخزين المحلي.', err);
+            console.warn('BroadcastChannel غير متاح:', err);
         }
 
-        // الاستماع لتغييرات localStorage عبر التبويبات
         window.addEventListener('storage', (event) => {
             if (event.key === STORE_SYSTEM.storageKey) {
-                storeProducts = loadProducts();
+                storeProducts = loadLocalProducts();
                 renderStorefront();
-                renderEmbeddedPublisherList();
-                showToast('تمت مزامنة المنتجات الجديدة مع المتجر!');
             }
         });
 
-        function loadProducts() {
+        function loadLocalProducts() {
             try {
                 const raw = localStorage.getItem(STORE_SYSTEM.storageKey);
                 if (!raw) return [];
                 const parsed = JSON.parse(raw);
                 return Array.isArray(parsed) ? parsed : [];
             } catch (err) {
-                console.error('خطأ في قراءة المنتجات:', err);
                 return [];
             }
         }
 
-        function saveProducts(list) {
-            storeProducts = list;
+        function saveLocalProducts(list) {
             try {
                 localStorage.setItem(STORE_SYSTEM.storageKey, JSON.stringify(list));
-            } catch (err) {
-                console.error('خطأ في حفظ المنتجات:', err);
-            }
+            } catch (err) {}
+        }
+
+        // جلب المنتجات من قاعدة بيانات Firebase لجميع الزوار والأجهزة
+        async function fetchCloudProducts(showNotifyOnChange = false) {
             try {
+                const res = await fetch(`${DB_PRODUCTS_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+
+                let normalized = [];
+                if (Array.isArray(data)) {
+                    normalized = data.filter(Boolean);
+                } else if (data && typeof data === 'object') {
+                    normalized = Object.values(data).filter(Boolean);
+                }
+
+                const sig = JSON.stringify(normalized);
+                if (sig !== lastCloudSignature) {
+                    const hadPrevious = lastCloudSignature !== '';
+                    lastCloudSignature = sig;
+                    storeProducts = normalized;
+                    saveLocalProducts(normalized);
+                    renderStorefront();
+                    if (showNotifyOnChange && hadPrevious) {
+                        showToast('تم تحديث المنتجات من قاعدة البيانات مباشرة!');
+                    }
+                }
+            } catch (err) {
+                console.warn('تعذر جلب البيانات من Firebase حالياً:', err);
+            }
+        }
+
+        // حفظ قائمة المنتجات بالكامل في Firebase
+        async function syncProductsToCloud(list) {
+            storeProducts = list;
+            saveLocalProducts(list);
+            lastCloudSignature = JSON.stringify(list);
+            renderStorefront();
+
+            try {
+                await fetch(DB_PRODUCTS_ENDPOINT, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(list.length ? list : null)
+                });
                 if (syncChannel) {
                     syncChannel.postMessage({ type: 'PRODUCTS_UPDATED', count: list.length });
                 }
-            } catch (err) {}
-            renderStorefront();
-            renderEmbeddedPublisherList();
+            } catch (err) {
+                console.error('خطأ في إرسال البيانات إلى Firebase:', err);
+            }
         }
 
-        // تنسيق السعر سواء كان نصاً مثل "$4.99" أو رقماً
         function formatPriceValue(price) {
             const str = String(price ?? '').trim();
             if (!str) return 'مجاني';
@@ -599,48 +590,10 @@
             renderStorefront();
         });
 
-        function deleteProduct(id) {
+        async function deleteProduct(id) {
             const next = storeProducts.filter(p => p.id !== id);
-            saveProducts(next);
-            showToast('تم حذف المنتج من المتجر');
-        }
-
-        function clearAllStoreItems() {
-            if (storeProducts.length === 0) {
-                showToast('المتجر فارغ بالفعل');
-                return;
-            }
-            saveProducts([]);
-            showToast('تم إفراغ المتجر بالكامل');
-        }
-
-        // إضافة سريعة داخل المتجر
-        function openQuickAddModal() {
-            const modal = document.getElementById('quick-add-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-        function closeQuickAddModal() {
-            const modal = document.getElementById('quick-add-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        function submitQuickAdd(e) {
-            e.preventDefault();
-            const newItem = {
-                id: Date.now(),
-                title: document.getElementById('qa-title').value.trim(),
-                price: document.getElementById('qa-price').value.trim(),
-                category: document.getElementById('qa-cat').value,
-                badge: document.getElementById('qa-badge').value.trim(),
-                description: document.getElementById('qa-desc').value.trim(),
-                image: '🚀',
-                createdAt: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
-            };
-            saveProducts([newItem, ...storeProducts]);
-            closeQuickAddModal();
-            e.target.reset();
-            showToast(`تمت إضافة "${newItem.title}" للمتجر`);
+            await syncProductsToCloud(next);
+            showToast('تم حذف المنتج للجميع');
         }
 
         // سلة التسوق والفاتورة
@@ -751,114 +704,6 @@ ${lines}
             }, 350);
         }
 
-        // دعم الانتقال السلس بين الصفحتين سواء عبر خادم أو عبر file://
-        function handlePageLink(event, targetPage) {
-            if (window.location.protocol === 'file:') {
-                event.preventDefault();
-                openEmbeddedPublisher();
-                return false;
-            }
-            return true;
-        }
-
-        function openEmbeddedPublisher() {
-            const mount = document.getElementById('embedded-publisher-mount');
-            if (!mount.dataset.initialized) {
-                mount.dataset.initialized = '1';
-                mount.innerHTML = `
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <form id="bridge-form" class="bg-obsidian-950/80 border border-gold-500/20 rounded-2xl p-4 space-y-3">
-                            <div>
-                                <label class="block text-xs font-bold text-zinc-300 mb-1">اسم المنتج *</label>
-                                <input id="br-title" type="text" required placeholder="مثال: نيترو قيمنق" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-bold text-zinc-300 mb-1">السعر *</label>
-                                    <input id="br-price" type="text" required placeholder="مثال: $4.99" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-zinc-300 mb-1">التصنيف</label>
-                                    <select id="br-cat" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
-                                        <option value="nitro">نيترو وبوستات</option>
-                                        <option value="accounts">حسابات ديسكورد</option>
-                                        <option value="bots">بوتات وبرمجة</option>
-                                        <option value="designs">تصاميم ورتب</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-bold text-zinc-300 mb-1">الشارة (Badge)</label>
-                                    <input id="br-badge" type="text" placeholder="مثال: تسليم فوري" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-zinc-300 mb-1">إيموجي أو رابط صورة</label>
-                                    <input id="br-image" type="text" placeholder="مثال: 🚀" class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-zinc-300 mb-1">وصف مختصر</label>
-                                <textarea id="br-desc" rows="2" placeholder="تفاصيل التفعيل والضمان..." class="w-full bg-obsidian-850 border border-gold-500/20 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
-                            </div>
-                            <button type="submit" class="w-full btn-gold py-3 rounded-xl text-sm">نشر للمتجر الآن</button>
-                        </form>
-                        <div class="bg-obsidian-950/80 border border-white/10 rounded-2xl p-4 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-gold-300">المنتجات المنشورة حالياً</span>
-                                <button type="button" onclick="saveProducts([])" class="text-xs text-red-400 hover:underline">حذف الكل</button>
-                            </div>
-                            <div id="bridge-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
-                        </div>
-                    </div>
-                `;
-                document.getElementById('bridge-form').addEventListener('submit', (ev) => {
-                    ev.preventDefault();
-                    const item = {
-                        id: Date.now(),
-                        title: document.getElementById('br-title').value.trim(),
-                        price: document.getElementById('br-price').value.trim(),
-                        category: document.getElementById('br-cat').value,
-                        badge: document.getElementById('br-badge').value.trim(),
-                        image: document.getElementById('br-image').value.trim() || '🚀',
-                        description: document.getElementById('br-desc').value.trim(),
-                        createdAt: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
-                    };
-                    saveProducts([item, ...storeProducts]);
-                    ev.target.reset();
-                    showToast(`تم نشر "${item.title}" في المتجر فوراً!`);
-                });
-            }
-            renderEmbeddedPublisherList();
-            const m = document.getElementById('publisher-bridge-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeBridgeModal() {
-            const m = document.getElementById('publisher-bridge-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function renderEmbeddedPublisherList() {
-            const box = document.getElementById('bridge-list');
-            if (!box) return;
-            if (storeProducts.length === 0) {
-                box.innerHTML = `<div class="text-xs text-zinc-500 py-8 text-center">لا توجد منتجات منشورة بعد.</div>`;
-                return;
-            }
-            box.innerHTML = storeProducts.map(p => `
-                <div class="flex items-center justify-between gap-2 bg-obsidian-850 px-3 py-2 rounded-xl border border-white/5 text-xs">
-                    <div class="truncate">
-                        <span class="font-bold text-white">${escapeHtml(p.title)}</span>
-                        <span class="text-gold-400 font-bold mr-2">${escapeHtml(formatPriceValue(p.price))}</span>
-                    </div>
-                    <button type="button" onclick="deleteProduct(${p.id})" class="text-red-400 hover:text-red-300 shrink-0"><i class="fa-solid fa-trash"></i></button>
-                </div>
-            `).join('');
-        }
-
         let toastTimer;
         function showToast(msg) {
             const el = document.getElementById('toast');
@@ -872,6 +717,8 @@ ${lines}
 
         renderStorefront();
         updateCart();
+        fetchCloudProducts(false);
+        setInterval(() => fetchCloudProducts(true), 6000);
     </script>
 </body>
 </html>
