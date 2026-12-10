@@ -605,6 +605,8 @@
 
   <script>
     (function () {
+      const FIREBASE_DB_URL = "https://shop-8013a-default-rtdb.firebaseio.com";
+      const DB_PRODUCTS_ENDPOINT = `${FIREBASE_DB_URL}/products.json`;
       const STORAGE_KEY = "discord_store_live_products_v1";
       const AUTH_KEY = "aura_store_admin_unlocked_v1";
       const CHANNEL_NAME = "discord_store_sync";
@@ -646,7 +648,7 @@
         }, 2600);
       }
 
-      function loadProducts() {
+      function loadLocalProducts() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
@@ -656,12 +658,46 @@
         }
       }
 
-      function saveProducts(products) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-        if (channel) {
-          channel.postMessage({ type: "products_updated", products });
+      function saveLocalProducts(products) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+        } catch {}
+      }
+
+      async function fetchCloudProducts() {
+        try {
+          const res = await fetch(`${DB_PRODUCTS_ENDPOINT}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          let normalized = [];
+          if (Array.isArray(data)) {
+            normalized = data.filter(Boolean);
+          } else if (data && typeof data === "object") {
+            normalized = Object.values(data).filter(Boolean);
+          }
+          saveLocalProducts(normalized);
+          renderProducts();
+        } catch (err) {
+          console.warn("تعذر جلب البيانات من Firebase:", err);
         }
+      }
+
+      async function saveProducts(products) {
+        saveLocalProducts(products);
         renderProducts();
+
+        try {
+          await fetch(DB_PRODUCTS_ENDPOINT, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(products.length ? products : null)
+          });
+          if (channel) {
+            channel.postMessage({ type: "products_updated", products });
+          }
+        } catch (err) {
+          console.error("خطأ في حفظ البيانات على Firebase:", err);
+        }
       }
 
       function setUnlocked(unlocked) {
@@ -673,6 +709,7 @@
           pinInput.value = "";
           lockError.textContent = "";
           renderProducts();
+          fetchCloudProducts();
         } else {
           sessionStorage.removeItem(AUTH_KEY);
           lockScreen.classList.remove("hidden");
@@ -742,13 +779,13 @@
         });
       });
 
-      productForm.addEventListener("submit", (e) => {
+      productForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const title = titleInput.value.trim();
         const price = priceInput.value.trim();
         if (!title || !price) return;
 
-        const products = loadProducts();
+        const products = loadLocalProducts();
         const editingId = editIdInput.value;
 
         const payload = {
@@ -771,26 +808,26 @@
           } else {
             products.unshift(payload);
           }
-          saveProducts(products);
+          await saveProducts(products);
           resetForm();
-          showToast("تم تحديث المنتج في المتجر");
+          showToast("تم تحديث المنتج ونشره للجميع");
         } else {
           products.unshift(payload);
-          saveProducts(products);
+          await saveProducts(products);
           resetForm();
-          showToast("تم نشر المنتج في المتجر");
+          showToast("تم نشر المنتج في المتجر للجميع");
         }
       });
 
-      clearAllBtn.addEventListener("click", () => {
-        const products = loadProducts();
+      clearAllBtn.addEventListener("click", async () => {
+        const products = loadLocalProducts();
         if (!products.length) {
           showToast("المتجر فارغ بالفعل");
           return;
         }
-        saveProducts([]);
+        await saveProducts([]);
         resetForm();
-        showToast("تم حذف جميع المنتجات من المتجر");
+        showToast("تم حذف جميع المنتجات للجميع");
       });
 
       function escapeHtml(str) {
@@ -802,7 +839,7 @@
       }
 
       function renderProducts() {
-        const products = loadProducts();
+        const products = loadLocalProducts();
         statCount.textContent = String(products.length);
 
         if (!products.length) {
@@ -837,7 +874,7 @@
         itemsList.querySelectorAll("[data-edit]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const id = btn.getAttribute("data-edit");
-            const found = loadProducts().find((p) => String(p.id) === String(id));
+            const found = loadLocalProducts().find((p) => String(p.id) === String(id));
             if (!found) return;
             editIdInput.value = found.id;
             titleInput.value = found.title || found.name || "";
@@ -854,12 +891,12 @@
         });
 
         itemsList.querySelectorAll("[data-del]").forEach((btn) => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", async () => {
             const id = btn.getAttribute("data-del");
-            const filtered = loadProducts().filter((p) => String(p.id) !== String(id));
+            const filtered = loadLocalProducts().filter((p) => String(p.id) !== String(id));
             if (editIdInput.value === id) resetForm();
-            saveProducts(filtered);
-            showToast("تم حذف المنتج");
+            await saveProducts(filtered);
+            showToast("تم حذف المنتج للجميع");
           });
         });
       }
@@ -879,7 +916,7 @@
       if (channel) {
         channel.onmessage = (event) => {
           if (event.data && event.data.type === "products_updated") {
-            renderProducts();
+            fetchCloudProducts();
           }
         };
       }
